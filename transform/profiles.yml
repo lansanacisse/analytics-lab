@@ -1,0 +1,10 @@
+lab:
+  target: dev
+  outputs:
+    dev:
+      type: mysql
+      server: "{{ env_var('MYSQL_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('MYSQL_PORT', '3306') | as_number }}"
+      schema: analytics_dev          # = une base MySQL ; ne jamais renseigner 'database'
+      username: "{{ env_var('MYSQL_USER') }}"
+      password: "{{ env_var('MYSQL_PASSWORD') }}"
